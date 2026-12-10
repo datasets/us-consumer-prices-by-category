@@ -1,0 +1,62 @@
+[
+  {
+    "path": "productivity-prices.html",
+    "url": "https://www.stlouisfed.org/on-the-economy/2026/sep/do-productivity-booms-push-down-prices",
+    "retrieved": "2026-12-10",
+    "sha256": "55aa6660be23226c28f415cf99e997d9841c40e6257008e7e3365093ae06f662"
+  },
+  {
+    "path": "sectoral-productivity.html",
+    "url": "https://www.richmondfed.org/publications/research/economic_brief/2025/eb_25-08",
+    "retrieved": "2026-12-10",
+    "sha256": "f293154e321244110d57046f7360f081a359b2bd7d28733d5b27a0020511d321"
+  },
+  {
+    "path": "CUUR0000SA0.html",
+    "url": "https://data.bls.gov/timeseries/CUUR0000SA0",
+    "retrieved": "2026-12-10",
+    "sha256": "a9855f6670301a8a7cd077a02d1818687e6ae932b8e34a33d1a082e81f09afc9"
+  },
+  {
+    "path": "CUUR0000SERA01.html",
+    "url": "https://data.bls.gov/timeseries/CUUR0000SERA01",
+    "retrieved": "2026-12-10",
+    "sha256": "8d4fd8a3eb4df97a83e6c2a7954dc497268a4f9583e9b15b8cf96cd06b6fceed"
+  },
+  {
+    "path": "CUUR0000SEMD01.html",
+    "url": "https://data.bls.gov/timeseries/CUUR0000SEMD01",
+    "retrieved": "2026-12-10",
+    "sha256": "c1904000cdb48c27a78ffcc383d40dcf79766ace2e7ef1c1b41c13f30567e504"
+  },
+  {
+    "path": "CUUR0000SEEB01.html",
+    "url": "https://data.bls.gov/timeseries/CUUR0000SEEB01",
+    "retrieved": "2026-12-10",
+    "sha256": "e5078102c79b18ee660f610b56dbaa6d295403aa93b7b6efd4c175e2861f9a57"
+  },
+  {
+    "path": "CUUR0000SEEB03.html",
+    "url": "https://data.bls.gov/timeseries/CUUR0000SEEB03",
+    "retrieved": "2026-12-10",
+    "sha256": "f8bfe42819bda0f975a162a87edf1e68f769429a4f717d96f45438250e56279b"
+  },
+  {
+    "path": "CUUR0000SEHA.html",
+    "url": "https://data.bls.gov/timeseries/CUUR0000SEHA",
+    "retrieved": "2026-12-10",
+    "sha256": "d4b1ba52f4416b2e6dbf02572767ed8d6231371aae5a66212055b9f1803ffe71"
+  },
+  {
+    "path": "CUUR0000SAF11.html",
+    "url": "https://data.bls.gov/timeseries/CUUR0000SAF11",
+    "retrieved": "2026-12-10",
+    "sha256": "77eedc7b9de17209a292367ecc1f19e958a6a81e623521e501f7a23083b0866d"
+  },
+  {
+    "path": "CUUR0000SEMC01.html",
+    "url": "https://data.bls.gov/timeseries/CUUR0000SEMC01",
+    "retrieved": "2026-12-10",
+    "sha256": "700b3a5257ab2a66d06aabc423e032ca5646a62922c89bf2ffd0a9b792ee8a51"
+  }
+]

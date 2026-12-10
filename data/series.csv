@@ -1,0 +1,9 @@
+series_id,category,source_unit,seasonal_adjustment,geography,source_url
+CUUR0000SA0,All items,1982-1984=100,Not seasonally adjusted,U.S. city average,https://data.bls.gov/timeseries/CUUR0000SA0
+CUUR0000SERA01,Televisions,December 2024=100,Not seasonally adjusted,U.S. city average,https://data.bls.gov/timeseries/CUUR0000SERA01
+CUUR0000SEMD01,Hospital services,December 1996=100,Not seasonally adjusted,U.S. city average,https://data.bls.gov/timeseries/CUUR0000SEMD01
+CUUR0000SEEB01,College tuition and fees,1982-1984=100,Not seasonally adjusted,U.S. city average,https://data.bls.gov/timeseries/CUUR0000SEEB01
+CUUR0000SEEB03,Day care and preschool,December 1990=100,Not seasonally adjusted,U.S. city average,https://data.bls.gov/timeseries/CUUR0000SEEB03
+CUUR0000SEHA,Rent of primary residence,1982-1984=100,Not seasonally adjusted,U.S. city average,https://data.bls.gov/timeseries/CUUR0000SEHA
+CUUR0000SAF11,Food at home,1982-1984=100,Not seasonally adjusted,U.S. city average,https://data.bls.gov/timeseries/CUUR0000SAF11
+CUUR0000SEMC01,Physicians' services,1982-1984=100,Not seasonally adjusted,U.S. city average,https://data.bls.gov/timeseries/CUUR0000SEMC01

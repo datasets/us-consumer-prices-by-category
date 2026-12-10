@@ -1,0 +1,376 @@
+{
+  "name": "us-consumer-prices-by-category",
+  "title": "US Consumer Prices by Category",
+  "description": "Monthly US price indexes since 2000: TVs, hospital care, college tuition, childcare, rent, groceries, doctors and all items. Hospital service prices quadrupled while the TV index fell 98%.",
+  "version": "2026.12.10",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "U.S. public domain",
+      "path": "https://www.bls.gov/opub/copyright-information.htm"
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. Bureau of Labor Statistics \u2014 Consumer Price Index",
+      "path": "https://www.bls.gov/cpi/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10",
+    "gate": {
+      "resources": {
+        "monthly": {
+          "minRows": 2576,
+          "key": [
+            "date",
+            "series_id"
+          ],
+          "dateField": "date"
+        },
+        "comparison": {
+          "minRows": 8,
+          "key": "series_id",
+          "dateField": "latest_date"
+        },
+        "series": {
+          "minRows": 8,
+          "key": "series_id"
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "monthly",
+      "title": "Monthly consumer prices",
+      "path": "data/monthly.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the observation month; the value describes the month, not that day."
+          },
+          {
+            "name": "series_id",
+            "type": "string",
+            "description": "BLS CPI-U series ID; CUUR indicates not seasonally adjusted."
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "BLS category name."
+          },
+          {
+            "name": "source_index",
+            "type": "number",
+            "description": "BLS index in its native base period; blank if missing."
+          },
+          {
+            "name": "index_jan2000",
+            "type": "number",
+            "description": "100 \u00d7 source_index / January 2000 source_index; blank if missing."
+          },
+          {
+            "name": "change_since_jan2000_pct",
+            "type": "number",
+            "description": "Percentage change from January 2000; blank if missing."
+          },
+          {
+            "name": "footnote",
+            "type": "string",
+            "description": "BLS footnote text, or explanation for an absent API observation."
+          }
+        ],
+        "primaryKey": [
+          "date",
+          "series_id"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "comparison",
+      "title": "Long-run and recent changes",
+      "path": "data/comparison.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "series_id",
+            "type": "string",
+            "description": "BLS series ID."
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "BLS category name."
+          },
+          {
+            "name": "january_2000",
+            "type": "number",
+            "description": "Source index in January 2000."
+          },
+          {
+            "name": "latest_index",
+            "type": "number",
+            "description": "Source index in latest_date."
+          },
+          {
+            "name": "change_since_jan2000_pct",
+            "type": "number",
+            "description": "100 \u00d7 (latest_index / january_2000 \u2212 1)."
+          },
+          {
+            "name": "december_2019",
+            "type": "number",
+            "description": "Source index in December 2019."
+          },
+          {
+            "name": "change_since_dec2019_pct",
+            "type": "number",
+            "description": "100 \u00d7 (latest_index / december_2019 \u2212 1)."
+          },
+          {
+            "name": "latest_date",
+            "type": "date",
+            "description": "Latest common observation month, represented by its first day."
+          }
+        ],
+        "primaryKey": "series_id",
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "series",
+      "title": "Series definitions",
+      "path": "data/series.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "series_id",
+            "type": "string",
+            "description": "Unique BLS series ID."
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Category name shown by BLS series report."
+          },
+          {
+            "name": "source_unit",
+            "type": "string",
+            "description": "Original BLS index reference period."
+          },
+          {
+            "name": "seasonal_adjustment",
+            "type": "string",
+            "description": "Not seasonally adjusted for all selected series."
+          },
+          {
+            "name": "geography",
+            "type": "string",
+            "description": "U.S. city average for all selected series."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "BLS series report URL."
+          }
+        ],
+        "primaryKey": "series_id",
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "prices-since-2000",
+      "title": "Hospital prices quadrupled as TV prices fell 98%",
+      "description": "Cumulative change in CPI-U, U.S. city average, not seasonally adjusted, January 2000 to October 2026. Selected categories; indexes reflect BLS quality methods. Missing months remain gaps.",
+      "resourceName": "monthly",
+      "specType": "plot",
+      "spec": {
+        "height": 420,
+        "marginLeft": 55,
+        "marginRight": 25,
+        "x": {
+          "type": "utc",
+          "label": null
+        },
+        "y": {
+          "domain": [
+            -110,
+            350
+          ],
+          "label": "Change since January 2000 (%)",
+          "grid": true
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "date",
+            "y": "change_since_jan2000_pct",
+            "stroke": "#111827",
+            "filter": [
+              {
+                "field": "series_id",
+                "eq": "CUUR0000SEMD01"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "date",
+            "y": "change_since_jan2000_pct",
+            "stroke": "#4b5563",
+            "filter": [
+              {
+                "field": "series_id",
+                "eq": "CUUR0000SEEB01"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "date",
+            "y": "change_since_jan2000_pct",
+            "stroke": "#6b7280",
+            "filter": [
+              {
+                "field": "series_id",
+                "eq": "CUUR0000SA0"
+              }
+            ],
+            "strokeDasharray": [
+              5,
+              3
+            ]
+          },
+          {
+            "type": "line",
+            "x": "date",
+            "y": "change_since_jan2000_pct",
+            "stroke": "#6b7280",
+            "filter": [
+              {
+                "field": "series_id",
+                "eq": "CUUR0000SERA01"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "date",
+            "y": "change_since_jan2000_pct",
+            "text": "label",
+            "dx": -6,
+            "dy": -10,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "date": "2026-10-01",
+                "change_since_jan2000_pct": 314.4005328596803,
+                "label": "Hospitals +314%"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "date",
+            "y": "change_since_jan2000_pct",
+            "text": "label",
+            "dx": -6,
+            "dy": -10,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "date": "2026-10-01",
+                "change_since_jan2000_pct": 208.1585889570552,
+                "label": "Tuition +208%"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "date",
+            "y": "change_since_jan2000_pct",
+            "text": "label",
+            "dx": -6,
+            "dy": -10,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "date": "2026-10-01",
+                "change_since_jan2000_pct": 99.94727488151658,
+                "label": "All items +100%"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "date",
+            "y": "change_since_jan2000_pct",
+            "text": "label",
+            "dx": -6,
+            "dy": -10,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "date": "2026-10-01",
+                "change_since_jan2000_pct": -98.06694814206689,
+                "label": "TVs \u221298%"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "recent-changes",
+      "title": "Tuition has risen less than overall prices since 2019",
+      "description": "Percentage change from December 2019 to October 2026, across the eight selected CPI-U series.",
+      "resourceName": "comparison",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 180,
+        "marginRight": 35,
+        "x": {
+          "domain": [
+            -35,
+            42
+          ],
+          "label": "Change since December 2019 (%)",
+          "grid": true
+        },
+        "y": {
+          "label": null
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "change_since_dec2019_pct",
+            "y": "category",
+            "fill": "#111827",
+            "sort": "-change_since_dec2019_pct"
+          }
+        ]
+      }
+    }
+  ]
+}
