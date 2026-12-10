@@ -352,10 +352,10 @@
         "marginRight": 35,
         "x": {
           "domain": [
-            -35,
-            42
+            -65,
+            75
           ],
-          "label": "Change since December 2019 (%)",
+          "label": "Change since Dec 2019 (%)",
           "grid": true
         },
         "y": {
@@ -368,6 +368,68 @@
             "y": "category",
             "fill": "#111827",
             "sort": "-change_since_dec2019_pct"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "category": "All items",
+                "value": 31.340524722345474,
+                "label": "+31%"
+              },
+              {
+                "category": "Hospital services",
+                "value": 35.27699582237711,
+                "label": "+35%"
+              },
+              {
+                "category": "College tuition and fees",
+                "value": 14.930876525018078,
+                "label": "+15%"
+              },
+              {
+                "category": "Day care and preschool",
+                "value": 32.73924986655905,
+                "label": "+33%"
+              },
+              {
+                "category": "Rent of primary residence",
+                "value": 34.05604102271749,
+                "label": "+34%"
+              },
+              {
+                "category": "Food at home",
+                "value": 33.5578076525336,
+                "label": "+34%"
+              },
+              {
+                "category": "Physicians' services",
+                "value": 14.585605517642541,
+                "label": "+15%"
+              }
+            ],
+            "x": "value",
+            "y": "category",
+            "text": "label",
+            "textAnchor": "start",
+            "dx": 4,
+            "fontSize": 11
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "category": "Televisions",
+                "value": -27.725116751565825,
+                "label": "-28%"
+              }
+            ],
+            "x": "value",
+            "y": "category",
+            "text": "label",
+            "textAnchor": "end",
+            "dx": -4,
+            "fontSize": 11
           }
         ]
       }
