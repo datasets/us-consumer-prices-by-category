@@ -1,4 +1,4 @@
-Eight US consumer price indexes, from televisions and groceries to hospital care, tuition and rent. Monthly data since 2000 show how far the prices of familiar purchases have diverged.
+Since 2000 US hospital service prices have quadrupled while the TV price index has fallen 98%. Eight US consumer price indexes, from televisions and groceries to hospital care, tuition and rent. Monthly data since 2000 show how far the prices of familiar purchases have diverged.
 
 ## What stands out
 

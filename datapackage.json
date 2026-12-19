@@ -1,7 +1,7 @@
 {
   "name": "us-consumer-prices-by-category",
   "title": "US Consumer Prices by Category",
-  "description": "Monthly US price indexes since 2000: TVs, hospital care, college tuition, childcare, rent, groceries, doctors and all items. Hospital service prices quadrupled while the TV index fell 98%.",
+  "description": "Since 2000 US hospital service prices have quadrupled while the TV price index has fallen 98%. Monthly US price indexes since 2000 for TVs, hospital care, college tuition, childcare, rent, groceries, doctors and all items.",
   "version": "2026.12.10",
   "status": "structured",
   "licenses": [
@@ -13,7 +13,7 @@
   ],
   "sources": [
     {
-      "title": "U.S. Bureau of Labor Statistics \u2014 Consumer Price Index",
+      "title": "U.S. Bureau of Labor Statistics — Consumer Price Index",
       "path": "https://www.bls.gov/cpi/"
     }
   ],
@@ -74,7 +74,7 @@
           {
             "name": "index_jan2000",
             "type": "number",
-            "description": "100 \u00d7 source_index / January 2000 source_index; blank if missing."
+            "description": "100 × source_index / January 2000 source_index; blank if missing."
           },
           {
             "name": "change_since_jan2000_pct",
@@ -127,7 +127,7 @@
           {
             "name": "change_since_jan2000_pct",
             "type": "number",
-            "description": "100 \u00d7 (latest_index / january_2000 \u2212 1)."
+            "description": "100 × (latest_index / january_2000 − 1)."
           },
           {
             "name": "december_2019",
@@ -137,7 +137,7 @@
           {
             "name": "change_since_dec2019_pct",
             "type": "number",
-            "description": "100 \u00d7 (latest_index / december_2019 \u2212 1)."
+            "description": "100 × (latest_index / december_2019 − 1)."
           },
           {
             "name": "latest_date",
@@ -333,7 +333,7 @@
               {
                 "date": "2026-10-01",
                 "change_since_jan2000_pct": -98.06694814206689,
-                "label": "TVs \u221298%"
+                "label": "TVs −98%"
               }
             ]
           }
