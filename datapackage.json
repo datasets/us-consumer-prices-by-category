@@ -295,7 +295,7 @@
             "y": "change_since_jan2000_pct",
             "text": "label",
             "dx": -6,
-            "dy": 30,
+            "dy": 50,
             "textAnchor": "end",
             "staticData": [
               {
