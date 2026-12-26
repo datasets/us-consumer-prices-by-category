@@ -4,6 +4,10 @@ Since 2000 US hospital service prices have quadrupled while the TV price index h
 
 Hospital service prices more than quadrupled between January 2000 and October 2026, while the television price index fell 98%. Overall consumer prices roughly doubled. These are changes in price indexes, not changes in a typical hospital bill or the average checkout price of a new TV.
 
+## Stories from this data
+
+- [Why TVs get cheaper while hospital care gets dearer](https://datahub.io/blog/price-divide): Since 2000, US hospital prices have more than quadrupled while TVs, by the official measure, cost a fiftieth as much.
+
 ## Data
 
 - **Monthly:** original BLS index values and each series rebased to January 2000, with percentage changes from that month. Missing observations remain blank.
